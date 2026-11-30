@@ -96,7 +96,8 @@ LSDModel <- function(s, window_width = 0L) {
 #' Creates an ordinary least squares model with polynomial trend.
 #'
 #' @param degree Polynomial degree (default: 1 for linear trend)
-#' @param differencing Order of differencing (default: 0 for no differencing)
+#' @param window_size Number of most recent observations the polynomial is
+#'   fitted to (default: 3). Must be greater than `degree`.
 #'
 #' @return A spec for a Julia `OLSModel`, built when it is fitted
 #'   (see [juliabridge::julia_spec()])
@@ -104,16 +105,19 @@ LSDModel <- function(s, window_width = 0L) {
 #'
 #' @examples
 #' \dontrun{
-#' # Linear trend
+#' # Linear trend over the last three observations
 #' model <- OLSModel(degree = 1)
 #'
-#' # Quadratic trend with differencing
-#' model <- OLSModel(degree = 2, differencing = 1)
+#' # Quadratic trend over the last ten observations
+#' model <- OLSModel(degree = 2, window_size = 10)
 #' }
-OLSModel <- function(degree = 1L, differencing = 0L) {
-  # Julia API uses 'p' (polynomial degree) and 'd' (differencing)
+OLSModel <- function(degree = 1L, window_size = 3L) {
+  if (window_size <= degree) {
+    stop("'window_size' must be greater than 'degree'", call. = FALSE)
+  }
+  # Julia's 'p' is the fitting window and 'd' the polynomial degree.
   baseline_spec(
-    "OLSModel", "model", p = as.integer(degree), d = as.integer(differencing)
+    "OLSModel", "model", p = as.integer(window_size), d = as.integer(degree)
   )
 }
 

@@ -4,12 +4,13 @@
 \alias{OLSModel}
 \title{OLS Model}
 \usage{
-OLSModel(degree = 1L, differencing = 0L)
+OLSModel(degree = 1L, window_size = 3L)
 }
 \arguments{
 \item{degree}{Polynomial degree (default: 1 for linear trend)}
 
-\item{differencing}{Order of differencing (default: 0 for no differencing)}
+\item{window_size}{Number of most recent observations the polynomial is
+  fitted to (default: 3). Must be greater than `degree`.}
 }
 \value{
 A spec for a Julia `OLSModel`, built when it is fitted
@@ -20,10 +21,10 @@ Creates an ordinary least squares model with polynomial trend.
 }
 \examples{
 \dontrun{
-# Linear trend
+# Linear trend over the last three observations
 model <- OLSModel(degree = 1)
 
-# Quadratic trend with differencing
-model <- OLSModel(degree = 2, differencing = 1)
+# Quadratic trend over the last ten observations
+model <- OLSModel(degree = 2, window_size = 10)
 }
 }

@@ -415,7 +415,7 @@ When to Use:
 Parameters:
 
 - `degree`: Polynomial degree (1 = linear, 2 = quadratic, etc.)
-- `differencing`: Order of differencing (default: 0)
+- `window_size`: Number of most recent observations fitted (default: 3, must exceed `degree`)
 
 Example:
 
@@ -466,10 +466,9 @@ Parameter Guidance:
   - 3: Cubic (S-shaped curves)
   - 4+: Rarely recommended (overfitting risk)
 
-- `differencing`:
-  - 0: Model in levels
-  - 1: Model in first differences
-  - Requires `degree >= differencing + 1`
+- `window_size`:
+  - Must be greater than `degree`
+  - Larger windows smooth noise but respond more slowly to changes in trend
 
 Strengths:
 
@@ -1165,7 +1164,7 @@ KDEModel()
 
 # Seasonal/Trend
 LSDModel(window_width = 3, s = 12)
-OLSModel(degree = 1, differencing = 0)
+OLSModel(degree = 1, window_size = 3)
 IDSModel(window_size = 3)
 STLModel(s = 12)
 
