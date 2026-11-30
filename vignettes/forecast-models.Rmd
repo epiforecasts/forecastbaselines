@@ -468,7 +468,6 @@ Parameter Guidance:
 
 - `window_size`:
   - Must be greater than `degree`
-  - Larger windows smooth noise but respond more slowly to changes in trend
 
 Strengths:
 

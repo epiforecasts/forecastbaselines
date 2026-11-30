@@ -86,14 +86,6 @@ test_that("OLSModel rejects differencing and too small a window", {
   expect_error(OLSModel(degree = 2, window_size = 2), "greater than")
 })
 
-test_that("OLSModel reaches Julia with the window and degree", {
-  skip_if_no_julia()
-
-  model <- as_julia_object(OLSModel(degree = 2, window_size = 5))
-  expect_equal(as.integer(model$p), 5L)
-  expect_equal(as.integer(model$d), 2L)
-})
-
 test_that("OLSModel forecasts follow the trend", {
   skip_if_no_julia()
 

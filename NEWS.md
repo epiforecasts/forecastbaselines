@@ -20,8 +20,7 @@
   The previous default of 1 averaged in the time points either side of each
   seasonal position, blurring the seasonal profile without saying so.
 * `OLSModel()` now passes `degree` to ForecastBaselines.jl as the polynomial
-  degree and no longer fits a flat line: both arguments used to reach the
-  wrong Julia parameter. The new `window_size` argument sets the number of
+  degree. The new `window_size` argument sets the number of
   recent observations fitted (default 3, as in Julia), and `differencing`,
   which has no Julia counterpart, is removed. `degree` must be smaller than
   `window_size`.

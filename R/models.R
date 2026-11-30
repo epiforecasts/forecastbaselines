@@ -115,7 +115,7 @@ OLSModel <- function(degree = 1L, window_size = 3L) {
   if (window_size <= degree) {
     stop("'window_size' must be greater than 'degree'", call. = FALSE)
   }
-  # Julia's 'p' is the fitting window and 'd' the polynomial degree.
+  # Julia's 'p' is the window and 'd' the degree.
   baseline_spec(
     "OLSModel", "model", p = as.integer(window_size), d = as.integer(degree)
   )
