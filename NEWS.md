@@ -20,10 +20,9 @@
   The previous default of 1 averaged in the time points either side of each
   seasonal position, blurring the seasonal profile without saying so.
 * `OLSModel()` now passes `degree` to ForecastBaselines.jl as the polynomial
-  degree. The new `window_size` argument sets the number of
-  recent observations fitted (default 3, as in Julia), and `differencing`,
-  which has no Julia counterpart, is removed. `degree` must be smaller than
-  `window_size`.
+  degree. The new `window_size` argument sets the number of recent
+  observations fitted (default 3, as in Julia). `differencing` has no Julia
+  counterpart and is removed. `degree` must be smaller than `window_size`.
 * The package now talks to Julia through juliabridge, which replaces
   juliaready. Model, interval method, transformation and `TemporalInfo()`
   constructors return a description of the Julia call, built in Julia only
