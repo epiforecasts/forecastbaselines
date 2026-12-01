@@ -81,12 +81,19 @@ test_that("OLSModel creates valid model with quadratic trend", {
   expect_true(!is.null(model))
 })
 
-test_that("OLSModel creates valid model with differencing", {
+test_that("OLSModel rejects differencing and too small a window", {
+  expect_error(OLSModel(degree = 2, differencing = 1), "unused argument")
+  expect_error(OLSModel(degree = 2, window_size = 2), "greater than")
+})
+
+test_that("OLSModel forecasts follow the trend", {
   skip_if_no_julia()
 
-  # Need degree >= 2 for differencing = 1 (sufficient temporal lag)
-  model <- OLSModel(degree = 2, differencing = 1)
-  expect_true(!is.null(model))
+  y <- 10 + 0.5 * (1:60) + 0.05 * (1:60)^2
+  fc <- point_forecast(
+    fit_baseline(y, OLSModel(degree = 2, window_size = 10)), 1:3
+  )
+  expect_equal(as.numeric(fc), 10 + 0.5 * (61:63) + 0.05 * (61:63)^2)
 })
 
 # IDSModel Tests --------------------------------------------------------
