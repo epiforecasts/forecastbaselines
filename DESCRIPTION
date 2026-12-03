@@ -5,7 +5,8 @@ Version: 0.2.0
 Authors@R: c(
     person("Manuel", "Stapper", role = c("aut")),
     person("Sebastian", "Funk", email = "sebastian.funk@lshtm.ac.uk",
-           role = c("aut", "cre"), comment = c(ORCID = "0000-0002-2842-3406"))
+           role = c("aut", "cre"), comment = c(ORCID = "0000-0002-2842-3406")),
+    person("Chen-Yang", "Su", role = "ctb")
     )
 Description: Provides an R interface to the ForecastBaselines.jl Julia package,
     enabling access to 10 baseline forecasting models including ARMA, ETS, STL,
