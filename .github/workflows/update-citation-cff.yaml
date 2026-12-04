@@ -5,6 +5,8 @@
 # - Can be run manually
 # For customizing the triggers, visit https://docs.github.com/en/actions/learn-github-actions/events-that-trigger-workflows
 on:
+  release:
+    types: [published]
   push:
     branches:
       - main
