@@ -9,6 +9,7 @@ type: software
 license: MIT
 title: 'forecastbaselines: R Interface to ForecastBaselines.jl'
 version: 0.2.0
+date-released: '2026-12-03'
 abstract: Provides an R interface to the ForecastBaselines.jl Julia package, enabling
   access to 10 baseline forecasting models including ARMA, ETS, STL, and others. Supports
   probabilistic forecasting with multiple interval methods and seamless integration
