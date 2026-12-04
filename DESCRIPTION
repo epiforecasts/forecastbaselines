@@ -2,6 +2,7 @@ Package: forecastbaselines
 Type: Package
 Title: R Interface to ForecastBaselines.jl
 Version: 0.2.0
+Date: 2026-12-03
 Authors@R: c(
     person("Manuel", "Stapper", role = c("aut")),
     person("Sebastian", "Funk", email = "sebastian.funk@lshtm.ac.uk",
