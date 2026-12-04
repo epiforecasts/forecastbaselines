@@ -192,7 +192,8 @@ All contributions to this project are gratefully acknowledged using the
 following the [allcontributors](https://allcontributors.org)
 specification. Contributions of any kind are welcome!
 
-<a href="https://github.com/epiforecasts/forecastbaselines/commits?author=sbfnk">sbfnk</a>
+<a href="https://github.com/epiforecasts/forecastbaselines/commits?author=sbfnk">sbfnk</a>,
+<a href="https://github.com/epiforecasts/forecastbaselines/commits?author=chenyangsu">chenyangsu</a>
 
 <!-- markdownlint-enable -->
 
